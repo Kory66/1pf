@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurzovní lístky</title>
+    <style>
+        .details{
+            display:none;
+        }
+        .ticket.open .details{
+            display:block;
+        }
+        ul{
+            border-color: red;
+            border: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Kurzovní Lístky</h1>
+    <h3>Kliknutím zjistím detaily konktrétního lístku</h3>
+    <section id="ExchangeTable">
+
+    </section>
+
+    <script>
+        fetch('https://webapi.developers.erstegroup.com/api/csas/public/sandbox/v2/rates/exchangerates?web-api-key=c52a0682-4806-4903-828f-6cc66508329e')
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                console.log(data);
+                data.forEach(ticket => {
+                    const markup = `<ul id="ticketObject" class=ticket>
+                                    <li>${ticket.shortName}</li>
+                                    <li>${ticket.name}</li>
+                                    <li>${ticket.country}</li>
+                                    <li class="details" >Validity: ${ticket.validFrom}</li>
+                                    <li class="details" >Move: ${ticket.move}</li>
+                                    <li class="details" >Amount: ${ticket.amount}</li>
+                                    <li class="details" >valBuy: ${ticket.valBuy}</li>
+                                    <li class="details" >valSell: ${ticket.valSell}</li>
+                                    <li class="details" >mid: ${ticket.mid}</li>
+                                    <li class="details" >currBuy: ${ticket.currBuy}</li>
+                                    <li class="details" >currSell: ${ticket.currSell}</li>
+                                    <li class="details" >currMid: ${ticket.currMid}</li>
+                                    <li class="details" >version: ${ticket.version}</li>
+                                    <li class="details" >cnbMid: ${ticket.cnbMid}</li>
+                                    <li class="details" >ecbMid: ${ticket.ecbMid}</li>
+                                    </ul>`
+                               
+                    document.getElementById('ExchangeTable').insertAdjacentHTML('beforeend', markup);
+                })
+            })
+            .catch(error => console.log(error));
+
+        const exchangeTable = document.getElementById("ExchangeTable");
+        
+        exchangeTable.addEventListener("click", function (event) {
+            const target = event.target;
+            console.log("kliknuto na = ", target);
+
+            const ticket = target.closest("ul");
+
+            ticket.classList.toggle('open');
+        })
+                
+    </script>
+</body>
+</html>

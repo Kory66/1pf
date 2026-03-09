@@ -11,21 +11,27 @@
         .ticket.open .details{
             display:block;
         }
-        ul{
-            border-color: red;
-            border: 5px;
-        }
     </style>
 </head>
 <body>
     <h1>Kurzovní Lístky</h1>
+    <h3>kliknutím zmenime zdroj z database do api</h3>
+    <button id="buttonChange">ZMENIT</button>
     <h3>Kliknutím zjistím detaily konktrétního lístku</h3>
     <section id="ExchangeTable">
 
     </section>
 
     <script>
-        fetch('https://webapi.developers.erstegroup.com/api/csas/public/sandbox/v2/rates/exchangerates?web-api-key=c52a0682-4806-4903-828f-6cc66508329e')
+        let zmena = "true"
+
+        const button = document.getElementById("buttonChange");
+        button.addEventListener("click", () => {
+        zmena = "false";
+        console.log("bylo zmeneno na api")
+        });
+
+        fetch(`http://localhost:8080/exchangetickets?usedb=${zmena}`)
             .then(response => {
                 return response.json();
             })
